@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #1a1410;
+      --ink-light: #3a3028;
+      --gold:      #b89a5a;
+      --gold-pale: #e8d8b0;
+      --paper:     #f4ede0;
+      --rule:      #c9b98a;
+      --navy:      #1a2240;
+    }
+
+    body {
+      background: var(--navy);
+      background-image:
+        radial-gradient(ellipse at 15% 15%, #243060 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 85%, #0f1528 0%, transparent 55%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      font-family: 'EB Garamond', Georgia, serif;
+    }
+
+    .label {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+      opacity: 0.55;
+      margin-bottom: 1.4rem;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .paper {
+      position: relative;
+      max-width: 720px;
+      width: 100%;
+      background: var(--paper);
+      background-image:
+        repeating-linear-gradient(
+          transparent,
+          transparent 31px,
+          rgba(160,140,90,.13) 31px,
+          rgba(160,140,90,.13) 32px
+        );
+      border-radius: 2px;
+      box-shadow:
+        0 2px 4px  rgba(0,0,0,.14),
+        0 10px 30px rgba(0,0,0,.28),
+        0 30px 70px rgba(0,0,0,.32),
+        inset 0 0 0 1px rgba(180,155,90,.20);
+      padding: 64px 72px 56px;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .paper::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--navy) 0%, var(--gold) 30%, var(--gold) 70%, var(--navy) 100%);
+      border-radius: 2px 0 0 2px;
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--rule);
+      position: relative;
+    }
+
+    .letter-header::after {
+      content: '✦';
+      position: absolute;
+      bottom: -0.65em;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--paper);
+      padding: 0 0.5rem;
+      color: var(--gold);
+      font-size: 0.7rem;
+    }
+
+    .letter-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.4rem;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+
+    .letter-body {
+      color: var(--ink-light);
+      font-size: 1.125rem;
+      line-height: 1.85;
+    }
+
+    .letter-date {
+      margin-bottom: 1.1rem;
+    }
+
+    .letter-recipient {
+      margin-bottom: 1.8rem;
+      font-style: italic;
+    }
+
+    .letter-content p {
+      text-indent: 2.8em;
+      margin-bottom: 1.1rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .letter-signature {
+      margin-top: 2.4rem;
+      text-align: right;
+      color: var(--ink);
+    }
+
+    .letter-signature .closing {
+      font-style: italic;
+      font-size: 1.05rem;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .letter-signature .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .footer {
+      margin-top: 2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.18);
+      animation: fadeUp 1.1s ease both;
+    }
+
+    @media (max-width: 600px) {
+      .paper { padding: 40px 32px 40px; }
+      .letter-title { font-size: 1.7rem; }
+      .letter-body { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <article class="paper">
+
+    <header class="letter-header">
+      <h1 class="letter-title">Carta</h1>
+    </header>
+
+    <div class="letter-body">
+
+      <p class="letter-date">Itajaí, 14 de Março de 2026.</p>
+      <div class="letter-content">
+        <p>
+          Prezado Professor,
+
+Venho por meio desta carta/site, mostrar que estou evoluindo e aprendendo com os ensinamentos da disciplina de Web Responsive Development. Este é o exemplo de carta pedido na aula de 06/03/2026
+        </p>
+      </div>
+
+      <div class="letter-signature">
+        <span class="closing">Atenciosamente,</span>
+        <span class="name">Fernando Menezes de Jesus</span>
+      </div>
+
+    </div>
+
+  </article>
+
+
+</body>
+</html>
